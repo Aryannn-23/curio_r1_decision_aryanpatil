@@ -1,52 +1,41 @@
-# Curio recruitment kit
+# curio round 1: decision track
 
-Everything you need for Round 1. Needs Python 3.10+ and Pillow only. The tasks PDF has the full brief.
+A rules-only robot brain. Given an instruction and what it can see, it picks **one** next action and explains why. No AI model runs inside it, and no mock is used.
+
+- **Track:** 02 / decision
+- **Python:** 3.10 or newer (tested on 3.13)
+- **Screen recording:** [LINK TO ADD]
+
+## Run it
+From the folder that contains `requirements.txt`:
 
 ```bash
-python -m pip install -r requirements.txt   # Pillow; add networkx yourself if you want it
-python smoke_test.py                         # checks the kit runs on your machine
-python run_agent.py --agent example_agents/keyboard_agent.py   # play the practice house yourself
-python run_agent.py --agent example_agents/random_agent.py     # a random baseline
+python -m pip install -r requirements.txt pytest
+python smoke_test.py
+cd round1/track2_decision
+python starter/run_demos.py      # writes outputs/demo_*.json
+python tests/measure.py          # prints every number in writeup.md
+python -m pytest -q tests        # tests for parse_mission()
 ```
 
-## What is here
-| path | for |
+Watch it play the whole practice house (from the `requirements.txt` folder):
+
+```bash
+python run_agent.py --agent round1/track2_decision/tests/agent.py
+```
+
+## Where things are
+| path | what |
 |---|---|
-| `docs/interface_contract.md` | The formats every component shares. **Read this first.** |
-| `round1/track1_memory/` | `prior_experiences.json`, two current-run logs, `test_situations.json`, `starter/` |
-| `round1/track2_decision/` | `scenarios.json` (7 required + 4 stretch), `prior_experiences.json`, `starter/` |
-| `round1/track3_spatial/` | `observations.jsonl` (23 observations from a hidden house) + images, `starter/` |
-| `round1/common/` | Standard demo output format used by every `starter/run_demos.py` |
-| `curio_env/` | The simulated house world and fake vision. Optional in Round 1, handy for extra tests. |
-| `layouts/practice.json` | A practice house for the simulator. |
-| `run_agent.py` | Runs any agent and writes `runs/<name>/log.jsonl`, images and evidence. |
-| `AI_USE_TEMPLATE.md`, `DEVLOG_TEMPLATE.md`, `DECISIONS_TEMPLATE.md`, `agent/` | Templates for the Round 1 submission. |
+| `round1/track2_decision/starter/decision.py` | the robot's brain |
+| `round1/track2_decision/outputs/` | the generated demo files |
+| `round1/track2_decision/tests/` | my scenarios, expected answers, scoring script and results |
+| `writeup.md` | design, diagram, results, ablation, failures |
+| `DECISIONS.md`, `DEVLOG.md`, `AI_USE.md`, `agent/` | how it was built |
+| `KIT_README.md` | the kit's original README |
 
-**Don't read `layouts/*.json` from your agent.** That is the hidden map. Your agent may only use what
-`env.reset()`, `env.step()` and `FakeVision.detect()` return.
+## Interface changes
+None to the required fields. Events may carry one optional extra field, `target_key` (such as `cup/red`), so an inspected object can be recognised after its `det_id` changes.
 
-## Round 1 starters
-```bash
-cd round1/track1_memory && python starter/run_demos.py    # writes outputs/demo_*.json
-```
-Every demo starts as `not_implemented`. Make them all `ok`.
-
-## Round 1 submission checklist
-AI use is required. Submit one GitHub repository named `curio_r1_<track>_<yourname>` with its full
-commit history. The tasks PDF (pages 09-11) explains each item.
-
-- [ ] Code, inputs and `outputs/demo_*.json`
-- [ ] `tests/`: your own scenarios and the script that computes your numbers
-- [ ] `README.md` with run commands and a link to your screen recording
-- [ ] `writeup.md` or `writeup.pdf`: design, results, ablation, three failures, what next
-- [ ] `DEVLOG.md` and `DECISIONS.md`
-- [ ] `agent/SETUP.md`, `agent/logs/`, and the agent's instruction and config files
-- [ ] `AI_USE.md`
-
-## Track 3 data, quick look
-```python
-import json
-obs = [json.loads(l) for l in open("round1/track3_spatial/observations.jsonl")]
-print(obs[0]["location_id"], obs[0]["pose"], [d["label"] for d in obs[0]["detections"]])
-```
-Things change during the sequence. Notice them.
+## Incomplete
+All seven required cases and four optional cases run. Known weaknesses are listed in `writeup.md`.

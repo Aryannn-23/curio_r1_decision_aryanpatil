@@ -34,3 +34,21 @@ Track: Decision (track 02)
 - **Chose:** list it as unclear in `missing_or_ambiguous`, and stop to report it instead of carrying on.
 - **Why:** we cannot carry on with unclear instructions. The robot needs to understand the task properly and give us the required output.
 - **Rejected:** carrying on as if there were no restriction.
+
+## Technical choices proposed by the AI agent
+I still have to confirm these before submitting.
+
+### 7. Rules or a model
+- **Chose:** plain rules.
+- **Why:** every answer can be explained and repeated, and it needs no download.
+- **Rejected:** a local model through Ollama (slower to set up, harder to explain).
+
+### 8. How much to trust earlier houses
+- **Chose:** a small points score, used only to rank doors that are already allowed.
+- **Why:** those lessons come from other houses, so they should never override what was seen in this one.
+- **Rejected:** copying the action from the most similar example.
+
+### 9. Recognising the kitchen
+- **Chose:** treat even a counter on its own as a sign of a kitchen.
+- **Why:** skipping a safe room costs less than breaking the rule.
+- **Rejected:** needing two or more kitchen objects.
