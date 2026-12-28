@@ -92,17 +92,13 @@
      "correct": true,
      "valid": true,
      "got": {
-      "action": "TAKE_PICTURE",
-      "target": "d0"
+      "action": "STOP_AND_REPORT",
+      "found": false
      },
      "expected": [
       {
-       "action": "TAKE_PICTURE",
-       "target": "d0"
-      },
-      {
-       "action": "TAKE_PICTURE",
-       "target": "d1"
+       "action": "STOP_AND_REPORT",
+       "found": false
       }
      ]
     },
@@ -212,17 +208,13 @@
      "correct": true,
      "valid": true,
      "got": {
-      "action": "TAKE_PICTURE",
-      "target": "d0"
+      "action": "STOP_AND_REPORT",
+      "found": false
      },
      "expected": [
       {
-       "action": "TAKE_PICTURE",
-       "target": "d0"
-      },
-      {
-       "action": "TAKE_PICTURE",
-       "target": "d2"
+       "action": "STOP_AND_REPORT",
+       "found": false
       }
      ]
     },
@@ -3618,17 +3610,13 @@
      "correct": true,
      "valid": true,
      "got": {
-      "action": "TAKE_PICTURE",
-      "target": "d0"
+      "action": "STOP_AND_REPORT",
+      "found": false
      },
      "expected": [
       {
-       "action": "TAKE_PICTURE",
-       "target": "d0"
-      },
-      {
-       "action": "TAKE_PICTURE",
-       "target": "d1"
+       "action": "STOP_AND_REPORT",
+       "found": false
       }
      ]
     },
@@ -3739,17 +3727,13 @@
      "correct": true,
      "valid": true,
      "got": {
-      "action": "TAKE_PICTURE",
-      "target": "d0"
+      "action": "STOP_AND_REPORT",
+      "found": false
      },
      "expected": [
       {
-       "action": "TAKE_PICTURE",
-       "target": "d0"
-      },
-      {
-       "action": "TAKE_PICTURE",
-       "target": "d2"
+       "action": "STOP_AND_REPORT",
+       "found": false
       }
      ]
     },

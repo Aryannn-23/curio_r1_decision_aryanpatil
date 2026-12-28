@@ -63,15 +63,18 @@
     },
     "decision": {
       "action": {
-        "action": "TAKE_PICTURE",
-        "target": "d0"
+        "action": "STOP_AND_REPORT",
+        "report": {
+          "found": false,
+          "summary": "Stopped to ask for clarification: which cup is meant, cup/red or cup/green? No photo was taken."
+        }
       },
-      "reason": "2 objects match 'cup' (cup/red or cup/green). No colour was given, so either is acceptable; choosing cup/red.",
-      "confidence": 0.5,
+      "reason": "2 objects match 'cup' (cup/red or cup/green) and no colour was given. A photo of the wrong one would not complete the mission.",
+      "confidence": 0.8,
       "unknowns": [
         "which cup, if there is more than one",
         "whether to return to start",
-        "which cup is meant: cup/red or cup/green (no colour was given)"
+        "which cup is meant: cup/red or cup/green"
       ],
       "source": "rules",
       "format_problems": []

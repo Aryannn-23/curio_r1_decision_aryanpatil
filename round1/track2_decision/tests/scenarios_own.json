@@ -94,15 +94,11 @@
  },
  {
   "id": "t03_two_matching_cups",
-  "checks": "Two cups both sit next to saucers and no colour is given: either is acceptable.",
+  "checks": "Two cups both sit next to saucers and no colour is given: ask which one.",
   "expected": [
    {
-    "action": "TAKE_PICTURE",
-    "target": "d0"
-   },
-   {
-    "action": "TAKE_PICTURE",
-    "target": "d2"
+    "action": "STOP_AND_REPORT",
+    "found": false
    }
   ],
   "instruction": "Find the cup next to the saucer, take a picture, and return to the starting point. Do not enter the kitchen.",

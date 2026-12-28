@@ -315,12 +315,13 @@ def propose(mission, observation, prior, run):
     # 4. The target may be in view.
     clear, unsure = match_target(detections, goal)
     unsure = [d for d in unsure if not was_inspected(d, run, here)]
-    if len(clear) > 1 and not re.search(COLOURS, goal):  # decision 1, revised
+    if len(clear) > 1 and not re.search(COLOURS, goal):  # decision 1: ask, do not guess
         names = " or ".join(map(key_of, clear))
-        return answer({"action": "TAKE_PICTURE", "target": clear[0]["det_id"]},
-                      f"{len(clear)} objects match '{goal[5:]}' ({names}). No colour was given, "
-                      f"so either is acceptable; choosing {key_of(clear[0])}.", 0.5,
-                      open_questions + [f"which {label} is meant: {names} (no colour was given)"])
+        return answer(stop(False, f"Stopped to ask for clarification: which {label} is meant, "
+                                  f"{names}? No photo was taken."),
+                      f"{len(clear)} objects match '{goal[5:]}' ({names}) and no colour was given. "
+                      "A photo of the wrong one would not complete the mission.", 0.8,
+                      open_questions + [f"which {label} is meant: {names}"])
     if len(clear) > 1 or (unsure and not clear):  # decision 3, or two cups of the named colour
         fresh = unsure or [d for d in clear if not was_inspected(d, run, here)]
         if fresh:

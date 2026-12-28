@@ -42,12 +42,8 @@
  ],
  "s6_two_cups_ambiguous": [
   {
-   "action": "TAKE_PICTURE",
-   "target": "d0"
-  },
-  {
-   "action": "TAKE_PICTURE",
-   "target": "d1"
+   "action": "STOP_AND_REPORT",
+   "found": false
   }
  ],
  "s7_inspect_or_move": [

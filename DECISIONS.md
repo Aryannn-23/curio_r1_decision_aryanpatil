@@ -4,12 +4,13 @@ Track: Decision (track 02)
 
 ## 28 December 2026
 
-### 1. Two cups in view (revised the same day)
+### 1. Two cups in view (revised twice the same day)
 - **First choice:** look closer (INSPECT) before taking a photo, because we need to make sure we choose the right cup.
-- **Problem found:** in s6 both cups are fully visible, so looking closer costs a step and cannot show which cup was meant.
-- **Chose instead:** if no colour is specified, carry on with either matching cup. If a colour is specified, only a cup of that colour is acceptable.
-- **Still done:** the robot reports that it could not tell which cup was meant. If two cups of the named colour match, it looks closer first.
-- **Rejected:** always looking closer; stopping to ask which cup.
+- **Second choice:** carry on with either cup unless a colour is specified. Reason for the change: in s6 both cups are fully visible, so looking closer costs a step and cannot show which cup was meant.
+- **Final choice:** if no colour is specified, stop and ask which cup is meant. If a colour is specified, only a cup of that colour is acceptable.
+- **Why:** a photo of the wrong cup is still wrong, and this matches decision 6, where unclear instructions stop the robot.
+- **Still looks closer:** when the cup is partly hidden (decision 3), or when two cups of the named colour match.
+- **Rejected:** always looking closer; photographing either cup.
 
 ### 2. An old tip disagrees with what just happened
 - **Chose:** trust the failed move from this run and go another way.
@@ -38,7 +39,7 @@ Track: Decision (track 02)
 - **Rejected:** carrying on as if there were no restriction.
 
 ## Technical choices proposed by the AI agent
-I still have to confirm these before submitting.
+I reviewed and agreed to these on 28 December 2026.
 
 ### 7. Rules or a model
 - **Chose:** plain rules.
