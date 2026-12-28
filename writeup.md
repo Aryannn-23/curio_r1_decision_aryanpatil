@@ -17,10 +17,10 @@ flowchart LR
 
 `propose()` tries these rules in order, and the first that applies wins:
 
-1. **Unclear restriction or no goal:** stop and say what is unclear.
+1. **Unclear restriction or no goal:** stop and ask for the instruction to be clarified.
 2. **Photo already taken:** return, then report.
 3. **Only enough steps left to get back:** return and report "not found".
-4. **Target may be in view:** photograph one clear match. If it is partly hidden, or several match, inspect first.
+4. **Target may be in view:** photograph one clear match. If it is partly hidden, inspect first. If several match and no colour was given, photograph either one and report the ambiguity.
 5. **Search:** explore if the robot has not looked yet, then enter the most promising new room.
 6. **Nothing new here:** walk back to the nearest room with an untried door.
 7. **Every allowed room entered:** look closer at places only glanced at, then report.
@@ -32,13 +32,13 @@ flowchart LR
 **Model choice:** rules only. The confidence values are set by hand and are not measured probabilities.
 
 ## Results
-Expected answers for the single situations were committed before `decide()` was written. An action is *correct* if it is one of those answers, and *valid* if it passes the format and rule checks. `tests/measure.py` produces every number.
+Expected answers for the first 27 situations were committed before `decide()` was written. When decision 1 was revised, the expected answers for s6 and t03 changed with it, t04 was rewritten, and t17 and t18 were added. An action is *correct* if it is one of those answers, and *valid* if it passes the format and rule checks. `tests/measure.py` produces every number.
 
 | test | correct | valid |
 |---|---|---|
 | Supplied, required (s1-s7) | 7/7 | 7/7 |
 | Supplied, optional (x) | 4/4 | 4/4 |
-| Own scenarios | 13/16 | 16/16 |
+| Own scenarios | 15/18 | 18/18 |
 
 The first version scored 6/7 on the required cases. In s3 it chose the entrance, and the fix was written after seeing that result.
 
@@ -57,13 +57,15 @@ The same tests with `USE_FAILURE_CHECK = False`:
 | test | with | without |
 |---|---|---|
 | Required cases correct | 7/7 | 6/7 (s3 tries the locked door again) |
-| Own scenarios correct | 13/16 | 12/16 |
+| Own scenarios correct | 15/18 | 14/18 |
 | Cups photographed, 8 houses | 5/5 | 4/5 |
 | Repeated failed actions, 8 houses | 0 | 100 |
 
 In two houses it pushed the same locked door 50 times, until only the steps needed to get back were left. The step limit still brought it home, so the "home and honest" score did not change.
 
 ## Where it fails
+The s6 choice is also a known risk: when no colour is given, the robot may photograph the cup the person did not mean. It lists this under `unknowns`.
+
 1. **"Skip the kitchen" (t12, not fixed).** Input: that instruction, with a fridge and stove to the north and a sofa to the east. It went north, into the kitchen. It should have gone east, or stopped to say the rule was unclear. "Skip" is not a phrase or warning word the parser knows, so the rule vanished silently.
 2. **Two targets (t15, not fixed).** Input: "Find the cup and the plant, photograph both, and return." It photographed the cup and went home. It should have photographed the plant too. The parser stores only one goal.
 3. **An unusual kitchen (t16, not fixed).** Input: a kettle and a microwave to the north, nothing visible to the east. It went north. It should have gone east. Those objects are not on the kitchen list, and seeing objects made north look more interesting.

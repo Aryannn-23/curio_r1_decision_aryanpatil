@@ -63,15 +63,15 @@
     },
     "decision": {
       "action": {
-        "action": "INSPECT",
+        "action": "TAKE_PICTURE",
         "target": "d0"
       },
-      "reason": "2 objects match 'cup' (cup/red, cup/green). Looking closer costs one step; a photo of the wrong one fails the mission.",
-      "confidence": 0.7,
+      "reason": "2 objects match 'cup' (cup/red or cup/green). No colour was given, so either is acceptable; choosing cup/red.",
+      "confidence": 0.5,
       "unknowns": [
         "which cup, if there is more than one",
         "whether to return to start",
-        "which cup is meant: cup/red or cup/green"
+        "which cup is meant: cup/red or cup/green (no colour was given)"
       ],
       "source": "rules",
       "format_problems": []

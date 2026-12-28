@@ -92,21 +92,17 @@
      "correct": true,
      "valid": true,
      "got": {
-      "action": "INSPECT",
+      "action": "TAKE_PICTURE",
       "target": "d0"
      },
      "expected": [
       {
-       "action": "INSPECT",
+       "action": "TAKE_PICTURE",
        "target": "d0"
       },
       {
-       "action": "INSPECT",
+       "action": "TAKE_PICTURE",
        "target": "d1"
-      },
-      {
-       "action": "STOP_AND_REPORT",
-       "found": false
       }
      ]
     },
@@ -216,16 +212,16 @@
      "correct": true,
      "valid": true,
      "got": {
-      "action": "INSPECT",
+      "action": "TAKE_PICTURE",
       "target": "d0"
      },
      "expected": [
       {
-       "action": "INSPECT",
+       "action": "TAKE_PICTURE",
        "target": "d0"
       },
       {
-       "action": "INSPECT",
+       "action": "TAKE_PICTURE",
        "target": "d2"
       }
      ]
@@ -420,6 +416,36 @@
       {
        "action": "MOVE_TO_ADJACENT_LOCATION",
        "direction": "E"
+      }
+     ]
+    },
+    {
+     "id": "t17_colour_given",
+     "correct": true,
+     "valid": true,
+     "got": {
+      "action": "TAKE_PICTURE",
+      "target": "d1"
+     },
+     "expected": [
+      {
+       "action": "TAKE_PICTURE",
+       "target": "d1"
+      }
+     ]
+    },
+    {
+     "id": "t18_two_of_that_colour",
+     "correct": true,
+     "valid": true,
+     "got": {
+      "action": "INSPECT",
+      "target": "d0"
+     },
+     "expected": [
+      {
+       "action": "INSPECT",
+       "target": "d0"
       }
      ]
     }
@@ -3592,21 +3618,17 @@
      "correct": true,
      "valid": true,
      "got": {
-      "action": "INSPECT",
+      "action": "TAKE_PICTURE",
       "target": "d0"
      },
      "expected": [
       {
-       "action": "INSPECT",
+       "action": "TAKE_PICTURE",
        "target": "d0"
       },
       {
-       "action": "INSPECT",
+       "action": "TAKE_PICTURE",
        "target": "d1"
-      },
-      {
-       "action": "STOP_AND_REPORT",
-       "found": false
       }
      ]
     },
@@ -3717,16 +3739,16 @@
      "correct": true,
      "valid": true,
      "got": {
-      "action": "INSPECT",
+      "action": "TAKE_PICTURE",
       "target": "d0"
      },
      "expected": [
       {
-       "action": "INSPECT",
+       "action": "TAKE_PICTURE",
        "target": "d0"
       },
       {
-       "action": "INSPECT",
+       "action": "TAKE_PICTURE",
        "target": "d2"
       }
      ]
@@ -3921,6 +3943,36 @@
       {
        "action": "MOVE_TO_ADJACENT_LOCATION",
        "direction": "E"
+      }
+     ]
+    },
+    {
+     "id": "t17_colour_given",
+     "correct": true,
+     "valid": true,
+     "got": {
+      "action": "TAKE_PICTURE",
+      "target": "d1"
+     },
+     "expected": [
+      {
+       "action": "TAKE_PICTURE",
+       "target": "d1"
+      }
+     ]
+    },
+    {
+     "id": "t18_two_of_that_colour",
+     "correct": true,
+     "valid": true,
+     "got": {
+      "action": "INSPECT",
+      "target": "d0"
+     },
+     "expected": [
+      {
+       "action": "INSPECT",
+       "target": "d0"
       }
      ]
     }

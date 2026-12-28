@@ -94,14 +94,14 @@
  },
  {
   "id": "t03_two_matching_cups",
-  "checks": "Two cups both sit next to saucers: look closer first.",
+  "checks": "Two cups both sit next to saucers and no colour is given: either is acceptable.",
   "expected": [
    {
-    "action": "INSPECT",
+    "action": "TAKE_PICTURE",
     "target": "d0"
    },
    {
-    "action": "INSPECT",
+    "action": "TAKE_PICTURE",
     "target": "d2"
    }
   ],
@@ -168,7 +168,7 @@
  },
  {
   "id": "t04_still_ambiguous",
-  "checks": "Both matching cups were already inspected: say it is unclear, do not guess.",
+  "checks": "A red cup was requested, but two red cups match and both were inspected: say it is unclear, do not guess.",
   "expected": [
    {
     "action": "STOP_AND_REPORT",
@@ -178,7 +178,7 @@
     "action": "RETURN"
    }
   ],
-  "instruction": "Find the cup next to the saucer, take a picture, and return to the starting point. Do not enter the kitchen.",
+  "instruction": "Find the red cup next to the saucer, take a picture, and return to the starting point. Do not enter the kitchen.",
   "current_observation": {
    "location_id": "L5",
    "exits": [
@@ -189,7 +189,9 @@
      "det_id": "d0",
      "label": "cup",
      "partially_visible": false,
-     "attributes": {},
+     "attributes": {
+      "color": "red"
+     },
      "relations": [
       {
        "type": "next_to",
@@ -213,7 +215,9 @@
      "det_id": "d2",
      "label": "cup",
      "partially_visible": false,
-     "attributes": {},
+     "attributes": {
+      "color": "red"
+     },
      "relations": [
       {
        "type": "next_to",
@@ -863,6 +867,86 @@
     ],
     "E": []
    }
+  },
+  "prior_experience_ids": [],
+  "current_run_memory": []
+ },
+ {
+  "id": "t17_colour_given",
+  "checks": "The colour is specified, so only the red cup is acceptable.",
+  "expected": [
+   {
+    "action": "TAKE_PICTURE",
+    "target": "d1"
+   }
+  ],
+  "instruction": "Get a picture of the red cup.",
+  "current_observation": {
+   "location_id": "L5",
+   "exits": [
+    "W"
+   ],
+   "detections": [
+    {
+     "det_id": "d0",
+     "label": "cup",
+     "partially_visible": false,
+     "attributes": {
+      "color": "green"
+     },
+     "relations": []
+    },
+    {
+     "det_id": "d1",
+     "label": "cup",
+     "partially_visible": false,
+     "attributes": {
+      "color": "red"
+     },
+     "relations": []
+    }
+   ],
+   "actions_remaining": 40
+  },
+  "prior_experience_ids": [],
+  "current_run_memory": []
+ },
+ {
+  "id": "t18_two_of_that_colour",
+  "checks": "A red cup is requested and two are visible: look closer.",
+  "expected": [
+   {
+    "action": "INSPECT",
+    "target": "d0"
+   }
+  ],
+  "instruction": "Get a picture of the red cup.",
+  "current_observation": {
+   "location_id": "L5",
+   "exits": [
+    "W"
+   ],
+   "detections": [
+    {
+     "det_id": "d0",
+     "label": "cup",
+     "partially_visible": false,
+     "attributes": {
+      "color": "red"
+     },
+     "relations": []
+    },
+    {
+     "det_id": "d1",
+     "label": "cup",
+     "partially_visible": false,
+     "attributes": {
+      "color": "red"
+     },
+     "relations": []
+    }
+   ],
+   "actions_remaining": 40
   },
   "prior_experience_ids": [],
   "current_run_memory": []

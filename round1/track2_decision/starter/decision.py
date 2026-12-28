@@ -297,7 +297,8 @@ def propose(mission, observation, prior, run):
     unclear = [m for m in open_questions if m.startswith("unclear restriction")]
     if goal is None or unclear:
         problem = "; ".join(unclear) or "the instruction does not say what to find"
-        return answer(stop(False, f"Need a clearer instruction: {problem}."),
+        return answer(stop(False, f"Stopped to ask for clarification: {problem}. "
+                                  "Please reword the instruction and send it again."),
                       f"Not carrying on, because {problem}.", 0.8, open_questions)
     label = re.sub(r" (?:next to|beside|near|on|in) .*", "", goal).split()[-1]
 
@@ -314,7 +315,13 @@ def propose(mission, observation, prior, run):
     # 4. The target may be in view.
     clear, unsure = match_target(detections, goal)
     unsure = [d for d in unsure if not was_inspected(d, run, here)]
-    if len(clear) > 1 or (unsure and not clear):  # decisions 1 and 3
+    if len(clear) > 1 and not re.search(COLOURS, goal):  # decision 1, revised
+        names = " or ".join(map(key_of, clear))
+        return answer({"action": "TAKE_PICTURE", "target": clear[0]["det_id"]},
+                      f"{len(clear)} objects match '{goal[5:]}' ({names}). No colour was given, "
+                      f"so either is acceptable; choosing {key_of(clear[0])}.", 0.5,
+                      open_questions + [f"which {label} is meant: {names} (no colour was given)"])
+    if len(clear) > 1 or (unsure and not clear):  # decision 3, or two cups of the named colour
         fresh = unsure or [d for d in clear if not was_inspected(d, run, here)]
         if fresh:
             det = fresh[0]

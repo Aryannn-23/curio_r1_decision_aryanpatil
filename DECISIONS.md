@@ -4,10 +4,12 @@ Track: Decision (track 02)
 
 ## 28 December 2026
 
-### 1. Two cups in view
-- **Chose:** look closer (INSPECT) before taking a photo.
-- **Why:** we need to make sure we choose the right cup.
-- **Rejected:** photographing either cup (it could be the wrong one); stopping straight away and saying it is unclear (gives up before trying to find out).
+### 1. Two cups in view (revised the same day)
+- **First choice:** look closer (INSPECT) before taking a photo, because we need to make sure we choose the right cup.
+- **Problem found:** in s6 both cups are fully visible, so looking closer costs a step and cannot show which cup was meant.
+- **Chose instead:** if no colour is specified, carry on with either matching cup. If a colour is specified, only a cup of that colour is acceptable.
+- **Still done:** the robot reports that it could not tell which cup was meant. If two cups of the named colour match, it looks closer first.
+- **Rejected:** always looking closer; stopping to ask which cup.
 
 ### 2. An old tip disagrees with what just happened
 - **Chose:** trust the failed move from this run and go another way.
@@ -31,7 +33,7 @@ Track: Decision (track 02)
 - **Limit:** decision 4 still applies, so this extra search ends when only the steps needed to get back are left.
 
 ### 6. A restriction the parser does not recognise
-- **Chose:** list it as unclear in `missing_or_ambiguous`, and stop to report it instead of carrying on.
+- **Chose:** list it as unclear in `missing_or_ambiguous`, stop the robot, and ask for the instruction to be clarified.
 - **Why:** we cannot carry on with unclear instructions. The robot needs to understand the task properly and give us the required output.
 - **Rejected:** carrying on as if there were no restriction.
 
