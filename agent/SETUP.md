@@ -13,8 +13,14 @@ python -m pip install -r requirements.txt pytest
 ## Agent instructions and config
 No rules file or custom instructions were added for this project. The instructions are the chat messages in `agent/logs/`.
 
+## Who made the commits
+The first nine commits were made by the AI agent in its cloud workspace, using a placeholder name and email (`applicant@users.noreply.github.com`). GitHub links that address to an unrelated account called "applicant", who had no part in this project. The history was left unchanged because the brief says not to rewrite commits. Later commits are made from my own account.
+
 ## Logs
-Two chats, exported unedited into `agent/logs/` with personal details replaced by `[REDACTED]`: [TO ADD]
+Both chats are in `agent/logs/`, copied from the Claude app. Private details are replaced with `[REDACTED]`.
+
+- `2026-12-28_learning_and_questions.md`: understanding the task and making the first four decisions
+- `2026-12-28_building.md`: building, testing and uploading
 
 ## Screen recording
 [LINK TO ADD]
