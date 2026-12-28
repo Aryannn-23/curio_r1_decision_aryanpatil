@@ -4,7 +4,7 @@ A rules-only robot brain. Given an instruction and what it can see, it picks **o
 
 - **Track:** 02 / decision
 - **Python:** 3.10 or newer (tested on 3.13)
-- **Screen recording:** [LINK TO ADD]
+- **Screen recording:** https://youtu.be/Mz_to-8Jc-0 (sped up 1.6x, narration added afterwards; it shows the later part of the work, not the coding)
 
 ## Run it
 From the folder that contains `requirements.txt`:

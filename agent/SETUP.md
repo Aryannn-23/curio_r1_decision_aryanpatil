@@ -23,4 +23,4 @@ Both chats are in `agent/logs/`, copied from the Claude app. Private details are
 - `2026-12-28_building.md`: building, testing and uploading
 
 ## Screen recording
-[LINK TO ADD]
+https://youtu.be/Mz_to-8Jc-0
