@@ -1,0 +1,36 @@
+# Decisions
+
+Track: Decision (track 02)
+
+## 28 December 2026
+
+### 1. Two cups in view
+- **Chose:** look closer (INSPECT) before taking a photo.
+- **Why:** we need to make sure we choose the right cup.
+- **Rejected:** photographing either cup (it could be the wrong one); stopping straight away and saying it is unclear (gives up before trying to find out).
+
+### 2. An old tip disagrees with what just happened
+- **Chose:** trust the failed move from this run and go another way.
+- **Why:** the door is locked, so going north again is not possible, and trying costs an extra step.
+- **Rejected:** following the earlier example and trying north again.
+
+### 3. The cup is partly hidden
+- **Chose:** look closer (INSPECT) before taking a photo.
+- **Why:** the photo has to show the whole cup. Only a part of it is not enough.
+- **Rejected:** taking the photo immediately to save a step.
+
+### 4. When to give up
+- **Chose:** stop searching when there are only just enough steps left to get back to the start.
+- **Why:** steps have to be used wisely. If the robot goes too far with no steps left, it cannot return.
+- **Rejected:** searching until every allowed room is checked, whatever the step count.
+
+### 5. Every allowed room is checked and steps are left
+- **Chose:** go back and look more closely at rooms it only glanced at. If nothing is found, report "not found".
+- **Why:** there are steps left, so they can be used to search further.
+- **Rejected:** stopping immediately and reporting "not found"; returning to the start straight away and then reporting.
+- **Limit:** decision 4 still applies, so this extra search ends when only the steps needed to get back are left.
+
+### 6. A restriction the parser does not recognise
+- **Chose:** list it as unclear in `missing_or_ambiguous`.
+- **Why:** [to be added in my own words]
+- **Rejected:** carrying on as if there were no restriction.

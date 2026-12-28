@@ -3,6 +3,7 @@
 You may use rules only, a model only, or both. Keep decide()'s inputs and outputs for Round 2.
 """
 import json
+import re
 
 ACTIONS = {
     "EXPLORE": [],
@@ -14,9 +15,82 @@ ACTIONS = {
 }
 
 
+# Words that begin a rule such as "without entering the kitchen".
+RULE = re.compile(
+    r"(?:without\s+(?:entering|going\s+into|going\s+in)"
+    r"|(?:do\s+not|don't|never)\s+(?:enter|go\s+into|go\s+in)"
+    r"|avoid(?:ing)?|stay\s+out\s+of)\s+"
+    r"((?:the\s+)?\w+(?:\s+room)?(?:\s*(?:,|and|or)\s*(?:the\s+)?\w+(?:\s+room)?)*)"
+)
+PLACES = ["living room", "dining room", "kitchen", "bedroom", "bathroom",
+          "hallway", "study", "office", "garage", "pantry", "laundry"]
+
+COLOURS = r"\b(?:red|green|blue|white|black|yellow|grey|brown|orange|pink)\b"
+
+# Words that suggest a restriction, even if the exact phrase is unfamiliar.
+WARNING = re.compile(r"\b(?:not|don't|never|no|without|avoid|avoiding|except"
+                     r"|away from|clear of|stay out|off limits|off-limits|forbidden)\b")
+NO_RETURN = r"\b(?:do not|don't|no need to)\s+(?:return|come back|go back)\b"
+
+
 def parse_mission(instruction):
-    """-> {"goal", "required_evidence", "constraints": [...], "finish", "missing_or_ambiguous": [...]}"""
-    raise NotImplementedError("parse_mission")
+    """Turn an English instruction into a small dictionary of facts."""
+    text = " ".join(instruction.lower().replace("\u2019", "'").split())
+    missing = []
+
+    # 1. Constraints: find each rule phrase, then the places it names.
+    constraints = []
+    leftover = re.sub(NO_RETURN, " ", text)  # text not yet understood
+    for match in RULE.finditer(text):
+        if any(place in match.group(1) for place in PLACES):
+            leftover = leftover.replace(match.group(0), " ")
+        for place in PLACES:
+            rule = f"do not enter {place}"
+            if place in match.group(1) and rule not in constraints:
+                constraints.append(rule)
+
+    # Anything left that still sounds like a rule is listed, never ignored.
+    for part in re.split(r"[,.;!?]|\band\b|\bthen\b|\bbut\b", leftover):
+        if WARNING.search(part):
+            missing.append("unclear restriction: " + " ".join(part.split()))
+
+    # 2. Goal: the words after "find", up to the next instruction.
+    goal = None
+    found = re.search(
+        r"\b(?:find|locate|look for|search for)\s+(.+?)"
+        r"(?=\s*(?:[,.;!?]|$|\band\b|\bthen\b|\bbut\b|\bwithout\b"
+        r"|\bdo not\b|\bdon't\b|\bavoid))", text)
+    if not found:  # e.g. "Photograph the cup next to the saucer."
+        found = re.search(
+            r"\b(?:photograph|(?:take|get) a (?:photo|picture) of)\s+(?!it\b)(.+?)"
+            r"(?=\s*(?:[,.;!?]|$|\band\b|\bthen\b|\bbut\b|\bwithout\b"
+            r"|\bdo not\b|\bdon't\b|\bavoid))", text)
+    if found:
+        goal = "find " + re.sub(r"\b(?:the|a|an)\s+", "", found.group(1))
+        if not re.search(r"next to|beside|near| on | in |" + COLOURS, goal):
+            missing.append(f"which {goal[5:]}, if there is more than one")
+    else:
+        missing.append("what to find")
+
+    # 3. Evidence: is a photo asked for?
+    evidence = None
+    if re.search(r"\b(?:photo|photograph|picture)\b", text):
+        evidence = "photo"
+    else:
+        missing.append("whether a photo is needed")
+
+    # 4. Finish: what to do at the end.
+    finish = None
+    if re.search(NO_RETURN, text):
+        finish = "stop where it is"
+    elif re.search(r"\b(?:return|come back|go back)\b", text):
+        finish = "return to start"
+    else:
+        missing.append("whether to return to start")
+
+    return {"goal": goal, "required_evidence": evidence,
+            "constraints": constraints, "finish": finish,
+            "missing_or_ambiguous": missing}
 
 
 def decide(instruction, current_observation, prior_experiences, current_run_memory):
