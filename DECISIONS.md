@@ -31,6 +31,6 @@ Track: Decision (track 02)
 - **Limit:** decision 4 still applies, so this extra search ends when only the steps needed to get back are left.
 
 ### 6. A restriction the parser does not recognise
-- **Chose:** list it as unclear in `missing_or_ambiguous`.
-- **Why:** [to be added in my own words]
+- **Chose:** list it as unclear in `missing_or_ambiguous`, and stop to report it instead of carrying on.
+- **Why:** we cannot carry on with unclear instructions. The robot needs to understand the task properly and give us the required output.
 - **Rejected:** carrying on as if there were no restriction.

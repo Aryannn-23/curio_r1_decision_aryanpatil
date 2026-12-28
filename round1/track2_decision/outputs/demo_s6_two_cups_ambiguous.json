@@ -1,0 +1,82 @@
+{
+  "demo": "s6_two_cups_ambiguous",
+  "input": {
+    "id": "s6_two_cups_ambiguous",
+    "instruction": "Get a picture of the cup.",
+    "current_observation": {
+      "location_id": "L5",
+      "exits": [
+        "S",
+        "W"
+      ],
+      "detections": [
+        {
+          "det_id": "d0",
+          "label": "cup",
+          "attributes": {
+            "color": "red"
+          },
+          "relations": [
+            {
+              "type": "on",
+              "target": "d3"
+            }
+          ]
+        },
+        {
+          "det_id": "d1",
+          "label": "cup",
+          "attributes": {
+            "color": "green"
+          },
+          "relations": [
+            {
+              "type": "on",
+              "target": "d2"
+            }
+          ]
+        },
+        {
+          "det_id": "d2",
+          "label": "shelf"
+        },
+        {
+          "det_id": "d3",
+          "label": "dining_table"
+        }
+      ],
+      "actions_remaining": 45
+    },
+    "prior_experience_ids": [],
+    "current_run_memory": []
+  },
+  "output": {
+    "mission": {
+      "goal": "find cup",
+      "required_evidence": "photo",
+      "constraints": [],
+      "finish": null,
+      "missing_or_ambiguous": [
+        "which cup, if there is more than one",
+        "whether to return to start"
+      ]
+    },
+    "decision": {
+      "action": {
+        "action": "INSPECT",
+        "target": "d0"
+      },
+      "reason": "2 objects match 'cup' (cup/red, cup/green). Looking closer costs one step; a photo of the wrong one fails the mission.",
+      "confidence": 0.7,
+      "unknowns": [
+        "which cup, if there is more than one",
+        "whether to return to start",
+        "which cup is meant: cup/red or cup/green"
+      ],
+      "source": "rules",
+      "format_problems": []
+    }
+  },
+  "status": "ok",
+  "note": ""
+}
