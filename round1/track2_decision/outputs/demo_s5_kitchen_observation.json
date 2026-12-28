@@ -63,7 +63,8 @@
       "reason": "E is the most promising new room (sees sofa). Avoided: N looks like the kitchen (counter, fridge, stove).",
       "confidence": 0.45,
       "unknowns": [
-        "where the cup next to saucer is"
+        "where the cup next to saucer is",
+        "what to make of this note: Through the north doorway a red cup next to a white saucer is also visible on the counter."
       ],
       "source": "rules",
       "format_problems": []

@@ -102,6 +102,7 @@ ROOM_CUES = {
     "living room": {"sofa", "tv"},
     "dining room": {"dining_table"},
 }
+ENTRANCE_CUES = {"shoe_rack"}  # exp_015: a run starts at the entrance, so it is already seen
 HIDING_SPOTS = {"desk", "lamp", "shelf", "bookshelf", "box", "sofa"}  # exp_008: a lamp hid a cup
 LOOKALIKES = {"cup": {"mug"}}  # exp_019: the detector called a cup a mug
 UNKNOWN_ROUTE_RESERVE = 5  # steps kept for getting home when the route is not in memory
@@ -113,10 +114,11 @@ OPPOSITE = {"N": "S", "S": "N", "E": "W", "W": "E"}
 def summarise_run(memory, here):
     """Turn the event list into facts: rooms entered, routes walked, failures, photos."""
     run = {"visited": {here}, "links": {}, "failed": set(), "glimpses": {}, "seen": {},
-           "inspected": set(), "photo": False, "all_explored": False, "start": None}
+           "inspected": set(), "photo": False, "all_explored": False, "start": None,
+           "notes": [e["note"] for e in memory if "note" in e]}
     events = [e for e in memory if "action" in e]
 
-    for note in (e["note"] for e in memory if "note" in e):  # some cases use plain sentences
+    for note in run["notes"]:  # some cases use plain sentences
         listed = re.search(r"visited ([^.]*)", note, re.I)
         if listed:
             rooms = re.findall(r"\b[A-Z]\d+\b", listed.group(1))
@@ -240,6 +242,8 @@ def score_direction(direction, glimpses, prior, label):
     """Earlier houses only give hints: points for an exit, plus the reasons."""
     seen = set(glimpses.get(direction, []))
     score, why = (0.5 if seen else 0.0), []
+    if seen & ENTRANCE_CUES:
+        score, why = -1.0, ["looks like the entrance (-1)"]
     for exp in prior:
         lesson = exp["lesson"].lower().replace(" ", "_")
         objects = set(exp["situation"]["visible"])
@@ -338,6 +342,8 @@ def propose(mission, observation, prior, run):
 
     # 5. Search. First look through the doors, then choose the most promising new room.
     ask = open_questions + [f"where the {goal[5:]} is"]
+    if observation.get("note"):
+        ask.append(f"what to make of this note: {observation['note']}")
     glimpses, links = glimpses_of(observation, run), run["links"].get(here, {})
     locked = [d for d in exits_of(observation)
               if USE_FAILURE_CHECK and (here, "MOVE_TO_ADJACENT_LOCATION", d) in run["failed"]]
@@ -349,7 +355,11 @@ def propose(mission, observation, prior, run):
         return answer({"action": "EXPLORE"},
                       "Looking through the doors costs one step and shows which rooms are safe and useful."
                       + (f" It worked before ({', '.join(hints)})." if hints else ""), 0.8, ask)
-    avoided = [f"{d} failed earlier in this run" for d in locked]
+    avoided = []
+    for d in locked:  # decision 2: this run's failure beats an earlier success
+        old = [e["id"] for e in prior if e["outcome"] == "success" and e["action"] == move(d)]
+        avoided.append(f"{d} failed earlier in this run" + (
+            f", which outweighs {', '.join(old)} from earlier houses" if old else ""))
     options = []
     for d in untried:
         bad = forbidden_reason(d, glimpses, detections, mission)
@@ -391,9 +401,12 @@ def propose(mission, observation, prior, run):
         return answer(move(path[0]), f"Nothing new here, but {why}. Walking back.", 0.5, ask)
 
     summary = f"Not found: every room the robot could enter was checked and no {goal[5:]} was seen."
-    blocked = "; ".join(avoided + mission["constraints"])
-    return finish(mission, run, here, False,
-                  summary + (f" Not checked: {blocked}." if blocked else ""), ask)
+    skipped = avoided + [f"{rule[13:]} (not allowed)" for rule in mission["constraints"]]
+    if skipped:
+        summary += f" Not checked: {'; '.join(skipped)}."
+    if run["notes"]:
+        summary += " Known from this run: " + " ".join(run["notes"])
+    return finish(mission, run, here, False, summary, ask)
 
 
 def decide(instruction, current_observation, prior_experiences, current_run_memory):

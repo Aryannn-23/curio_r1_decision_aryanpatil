@@ -63,9 +63,9 @@
     "decision": {
       "action": {
         "action": "MOVE_TO_ADJACENT_LOCATION",
-        "direction": "S"
+        "direction": "W"
       },
-      "reason": "S is the most promising new room (sees shoe_rack). Avoided: N failed earlier in this run; E looks like the kitchen (counter, fridge, sink).",
+      "reason": "W is the most promising new room (sees sofa). Avoided: N failed earlier in this run, which outweighs exp_001, exp_010 from earlier houses; E looks like the kitchen (counter, fridge, sink).",
       "confidence": 0.45,
       "unknowns": [
         "where the cup next to saucer is"
