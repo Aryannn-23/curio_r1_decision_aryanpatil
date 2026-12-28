@@ -17,9 +17,9 @@ No rules file or custom instructions were added for this project. The instructio
 The first nine commits were made by the AI agent in its cloud workspace, using a placeholder name and email (`applicant@users.noreply.github.com`). GitHub links that address to an unrelated account called "applicant", who had no part in this project. The history was left unchanged because the brief says not to rewrite commits. Later commits are made from my own account.
 
 ## Logs
-Both chats are in `agent/logs/`, copied from the Claude app. Private details are replaced with `[REDACTED]`.
+The building chat is in `agent/logs/`, copied from the Claude app. Private details are replaced with `[REDACTED]`.
 
-- `2026-12-28_learning_and_questions.md`: understanding the task and making the first four decisions
+- `2026-12-28_learning_and_questions.md`: **not included**. This was a second chat, used to understand the task, make the first four decisions, and get help with the video and upload
 - `2026-12-28_building.md`: building, testing and uploading
 
 ## Screen recording
